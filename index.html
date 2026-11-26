@@ -542,7 +542,7 @@ window.addEventListener('unhandledrejection',function(e){esh('未処理の例外
                   <table style="border-collapse:collapse;width:100%;font-size:12px;margin-top:4px">
                     <tr style="background:#EAF3FC"><th style="border:1px solid #dce9f5;padding:4px 6px;text-align:left">版</th><th style="border:1px solid #dce9f5;padding:4px 6px;text-align:left">内容</th></tr>
                     <tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.3</td><td style="border:1px solid #dce9f5;padding:4px 6px">一般公開（GitHub Pages・Entra権限修正）</td></tr><tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.4</td><td style="border:1px solid #dce9f5;padding:4px 6px">自動同期（30秒送信／5分受信）</td></tr><tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.5</td><td style="border:1px solid #dce9f5;padding:4px 6px">リスト名「札中　部品マスター」（全角スペース）対応</td></tr><tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.6</td><td style="border:1px solid #dce9f5;padding:4px 6px">同期ボタンに進捗表示</td></tr><tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.8</td><td style="border:1px solid #dce9f5;padding:4px 6px">エラー可視化（赤帯errTrap）</td></tr><tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.9</td><td style="border:1px solid #dce9f5;padding:4px 6px">レート制限(429)対策・20件バッチ送信</td></tr><tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.11</td><td style="border:1px solid #dce9f5;padding:4px 6px">同期進捗「送信中 X/Y件」表示</td></tr><tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.13</td><td style="border:1px solid #dce9f5;padding:4px 6px">日時比較を分精度に変更（再送ループ解消）</td></tr><tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.14〜3.17</td><td style="border:1px solid #dce9f5;padding:4px 6px">列名突合強化（colMaps再取得・FIELDMAP検証・足りない列の自動追加・normKey照合）</td></tr><tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.18</td><td style="border:1px solid #dce9f5;padding:4px 6px">「部品コード」列を正とし両列に書込</td></tr><tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.22〜3.24</td><td style="border:1px solid #dce9f5;padding:4px 6px">読み取り専用列(Title)別名・システム列除外・5xx再試行・255字制限</td></tr><tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.25</td><td style="border:1px solid #dce9f5;padding:4px 6px">同期パイプライン完成（原因究明ツールculprit二分探査）</td></tr><tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.26</td><td style="border:1px solid #dce9f5;padding:4px 6px">0円在庫に原価欄追加（リストにもcost列自動追加）</td></tr><tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.27</td><td style="border:1px solid #dce9f5;padding:4px 6px">原価×掛け率の双方向計算・サイドバーに最終同期時刻</td></tr><tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.28</td><td style="border:1px solid #dce9f5;padding:4px 6px">アプリ起動ロック（端末単位パスワード）</td></tr><tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.29</td><td style="border:1px solid #dce9f5;padding:4px 6px">保守情報（本節）を追加</td></tr>
-                  <tr><td style="border:1px solid #dce9f5;padding:4px 6px">3.31</td><td style="border:1px solid #dce9f5;padding:4px 6px">使い方画面に操作マニュアル（PDF）へのリンクを設置（全員向け）</td></tr>
+                  <tr><td style="border:1px solid #dce9f5;padding:4px 6px">3.31</td><td style="border:1px solid #dce9f5;padding:4px 6px">使い方画面に操作マニュアル（PDF）へのリンクを設置（全員向け）</td></tr><tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.32</td><td style="border:1px solid #dce9f5;padding:4px 6px">エラー表示を「確認して閉じるまで消えない帯」に変更（発生箇所・HTTPコード・サーバーの応答を表示。端末に保存され再起動後も残る）</td></tr>
                   </table>
                 </div>
               </details>
@@ -3142,6 +3142,39 @@ function cload(){try{C.cfg=JSON.parse(localStorage.getItem(CKEY)||'null');}catch
   if(!C.cfg.clientId)C.cfg.clientId=DEF.clientId;
   if(!C.cfg.siteId)C.cfg.defSiteUrl=C.cfg.defSiteUrl||DEF.siteUrl;
   if(!C.cfg.listPName)C.cfg.listPName=DEF.listPName;}
+/* --- v3.32 永続エラーログ（確認して閉じるまで消えない帯＋発生箇所の表示） --- */
+function kindLabel(k){return ({newP:'部品マスター登録',editP:'部品マスター更新',delP:'部品削除',newM:'入出庫履歴の登録',editM:'入出庫履歴の更新',delM:'履歴の削除',newV:'車両在庫の登録',editV:'車両在庫の更新',newZ:'0円在庫の登録',editZ:'0円在庫の更新',meta:'設定データ',newMeta:'設定データ'})[k]||'データ送信';}
+function noteErr(phase,msg){
+  try{
+    const m=String(msg||'').slice(0,300);
+    const top=(C.errLog&&C.errLog[0])||null;
+    if(!(top&&top.phase===phase&&top.msg===m&&(Date.now()-Date.parse(top.iso||0))<600000)){
+      C.errLog=[{t:new Date().toLocaleString('ja-JP',{hour12:false}),iso:new Date().toISOString(),phase:phase,msg:m}].concat(C.errLog||[]).slice(0,10);
+      try{localStorage.setItem('zaiko_errlog',JSON.stringify(C.errLog));}catch(e){}
+    }
+    showErrBanner();
+  }catch(e){}
+}
+function showErrBanner(){
+  let b=document.getElementById('errTrap2');
+  if(!b){b=document.createElement('div');b.id='errTrap2';b.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99998;background:#7f1d1d;color:#fff;font:12px/1.6 sans-serif;padding:10px 14px;box-shadow:0 -2px 10px rgba(0,0,0,.35)';(document.body||document.documentElement).appendChild(b);}
+  while(b.firstChild)b.removeChild(b.firstChild);
+  const h=document.createElement('div');h.style.cssText='font-weight:700;margin-bottom:4px';
+  h.textContent='⚠ 同期エラー（'+(C.errLog||[]).length+'件・確認して閉じるまで消えません）。この画面をスクショで送ってください';
+  b.appendChild(h);
+  (C.errLog||[]).slice(0,3).forEach(function(it){
+    const d=document.createElement('div');d.style.cssText='border-top:1px solid rgba(255,255,255,.25);padding:4px 0;white-space:pre-wrap;word-break:break-all';
+    d.textContent='['+it.t+'] '+it.phase+'：'+it.msg;
+    b.appendChild(d);
+  });
+  const btn=document.createElement('button');btn.textContent='✕ 確認して閉じる';
+  btn.style.cssText='margin-top:6px;background:#fff;color:#7f1d1d;border:0;border-radius:6px;padding:4px 12px;font-weight:700;cursor:pointer';
+  btn.onclick=function(){try{localStorage.removeItem('zaiko_errlog');}catch(e){}C.errLog=[];if(b.parentNode)b.parentNode.removeChild(b);};
+  b.appendChild(btn);
+}
+try{const _el=JSON.parse(localStorage.getItem('zaiko_errlog')||'[]');if(Array.isArray(_el))C.errLog=_el;}catch(e){}
+try{if(C.errLog&&C.errLog.length)showErrBanner();}catch(e){}
+window.noteErr=noteErr;window.kindLabel=kindLabel;
 function csaveCfg(){try{localStorage.setItem(CKEY,JSON.stringify(C.cfg));}catch(e){}}
 function partCore(p){const o=Object.assign({},p);delete o.updatedAt;return JSON.stringify(o);}
 function snapshot(){SNAP={parts:{},moves:new Set(),company:S.company,vs:{},veh:'[]'};
@@ -3254,7 +3287,7 @@ async function gtoken(){
   const req={scopes:C_SCOPES,account:C.account||undefined};
   try{const r=await C.pca.acquireTokenSilent(req);if(r&&r.account)C.account=r.account;return r.accessToken;}catch(e){}
   try{const r=await C.pca.acquireTokenPopup(req);if(r&&r.account)C.account=r.account;return r.accessToken;}
-  catch(e2){C.lastErr='認証エラー: '+String((e2&&e2.message)||e2);return null;}
+  catch(e2){C.lastErr='認証エラー: '+String((e2&&e2.message)||e2);try{if(window.noteErr)noteErr('サインイン（トークン更新）',C.lastErr);}catch(e3){}return null;}
 }
 async function gfetch(path,opts){
   opts=Object.assign({},opts||{});
@@ -3544,14 +3577,14 @@ async function cBatchPush(ops){
       }else if(rr.status===403){
         C.p403=(C.p403||0)+1;
         const e403=(rr.body&&rr.body.error)?(String(rr.body.error.code||'')+' '+String(rr.body.error.message||'')).slice(0,180):'';
-        if(C.p403<=5){C.throttleUntil=Date.now()+180000;C.lastErr='書き込み拒否（HTTP 403・'+C.p403+'回目）：'+e403+'｜3分待って自動再試行します';}
-        else{C.lastErr='書き込み拒否が継続（HTTP 403×'+C.p403+'）：'+e403+'｜対象: '+op.method+' '+String(op.url).replace('/sites/','サイト/');}
+        if(C.p403<=5){C.throttleUntil=Date.now()+180000;C.lastErr='書き込み拒否（HTTP 403・'+C.p403+'回目）：'+e403+'｜3分待って自動再試行します';noteErr('送信・'+kindLabel(op.kind)+'（HTTP 403）','書き込み拒否: '+e403+'｜対象: '+op.method+' '+String(op.url).replace('/sites/','サイト/'));}
+        else{C.lastErr='書き込み拒否が継続（HTTP 403×'+C.p403+'）：'+e403+'｜対象: '+op.method+' '+String(op.url).replace('/sites/','サイト/');noteErr('送信・'+kindLabel(op.kind)+'（HTTP 403が継続）','書き込み拒否: '+e403+'｜対象: '+op.method+' '+String(op.url).replace('/sites/','サイト/'));}
       }else if(rr.status>=500){
         C.p5xx=(C.p5xx||0)+1;const em=(rr.body&&rr.body.error&&rr.body.error.message)?String(rr.body.error.message):'';
         if(op.kind==='newP')C._f500.push(op);
-        if(C.p5xx<=5){C.throttleUntil=Date.now()+120000;C.lastErr='サーバー一時エラー（HTTP '+rr.status+'・'+C.p5xx+'回目）：'+em.slice(0,100)+'｜2分待って自動再試行します';}
-        else{C.failOps=(C.failOps||0)+1;C.lastErr='サーバーエラー継続（HTTP '+rr.status+'×'+C.p5xx+'）：'+em.slice(0,150)+'｜対象: '+op.method+' '+String(op.url).replace('/sites/','サイト/');}
-      }else{C.failOps=(C.failOps||0)+1;const em=(rr.body&&rr.body.error&&rr.body.error.message)?String(rr.body.error.message):'';C.lastErr='送信エラー（HTTP '+rr.status+'）：'+em.slice(0,150)+'｜対象: '+op.method+' '+String(op.url).replace('/sites/','サイト/');}
+        if(C.p5xx<=5){C.throttleUntil=Date.now()+120000;C.lastErr='サーバー一時エラー（HTTP '+rr.status+'・'+C.p5xx+'回目）：'+em.slice(0,100)+'｜2分待って自動再試行します';noteErr('送信・'+kindLabel(op.kind)+'（HTTP '+rr.status+'）','サーバー一時エラー: '+em.slice(0,150)+'｜対象: '+op.method+' '+String(op.url).replace('/sites/','サイト/'));}
+        else{C.failOps=(C.failOps||0)+1;C.lastErr='サーバーエラー継続（HTTP '+rr.status+'×'+C.p5xx+'）：'+em.slice(0,150)+'｜対象: '+op.method+' '+String(op.url).replace('/sites/','サイト/');noteErr('送信・'+kindLabel(op.kind)+'（HTTP '+rr.status+'が継続）','サーバーエラー: '+em.slice(0,150)+'｜対象: '+op.method+' '+String(op.url).replace('/sites/','サイト/'));}
+      }else{C.failOps=(C.failOps||0)+1;const em=(rr.body&&rr.body.error&&rr.body.error.message)?String(rr.body.error.message):'';C.lastErr='送信エラー（HTTP '+rr.status+'）：'+em.slice(0,150)+'｜対象: '+op.method+' '+String(op.url).replace('/sites/','サイト/');noteErr('送信・'+kindLabel(op.kind)+'（HTTP '+rr.status+'）','送信エラー: '+em.slice(0,150)+'｜対象: '+op.method+' '+String(op.url).replace('/sites/','サイト/'));}
     });
   }
 }
@@ -3663,7 +3696,7 @@ async function cFlush(){
   if(Date.now()<(C.throttleUntil||0)){C.lastErr='レート制限（429）中です。あと'+Math.ceil(((C.throttleUntil||0)-Date.now())/1000)+'秒で自動再試行できます';updateCloudUI();return;}
   C.syncing=true;C.lastErr='';updateCloudUI();
   try{await cFlushCore();}
-  catch(e){const em=String((e&&e.message)||e);if(em.indexOf('429')>=0||em.toLowerCase().indexOf('throttl')>=0)C.throttleUntil=Date.now()+120000;C.lastErr=em;}
+  catch(e){const em=String((e&&e.message)||e);if(em.indexOf('429')>=0||em.toLowerCase().indexOf('throttl')>=0)C.throttleUntil=Date.now()+120000;C.lastErr=em;noteErr('送信（自動同期）',em);}
   finally{C.syncing=false;C.syncProg=null;updateCloudUI();}
 }
 async function cSync(full,silent){
@@ -3694,7 +3727,7 @@ async function cSync(full,silent){
     await cFlushCore();
     if(!silent){const pn=C.dirtyP.size+C.dirtyM.size+C.delP.size+C.delM.size+C.dirtyV.size+C.dirtyZ.size+(C.dirtyMeta?1:0);if(C.failOps)toast('送信失敗 '+C.failOps+'件：'+(C.lastErr||'詳細なし'),'err');else toast(pn?('同期完了｜未送信 '+pn+'件（あと一度押してください）'):'同期完了｜未送信 0件');}
     try{await cSyncPhotos(!!full);}catch(e){}
-  }catch(e){const em=String((e&&e.message)||e);if(em.indexOf('429')>=0||em.toLowerCase().indexOf('throttl')>=0)C.throttleUntil=Date.now()+120000;C.lastErr=em;updateCloudUI();if(!silent)toast('同期エラー：'+C.lastErr,'err');}
+  }catch(e){const em=String((e&&e.message)||e);if(em.indexOf('429')>=0||em.toLowerCase().indexOf('throttl')>=0)C.throttleUntil=Date.now()+120000;C.lastErr=em;updateCloudUI();noteErr('同期（受信・送信）',em);if(!silent)toast('同期エラー：'+C.lastErr,'err');}
   finally{C.syncing=false;C.syncProg=null;updateCloudUI();}
 }
 /* --- v3.4 自動同期 --- */
@@ -3820,7 +3853,7 @@ const bc=$id('btnCloudCfg');if(bc)bc.addEventListener('click',()=>{C.cfg.clientI
 })();
 setInterval(()=>{if(document.visibilityState==='visible'&&C.ready&&!C.syncing)cSync(false).catch(()=>{});},60000);
 /* ================= 自動更新チェック ================= */
-const APP_VER='3.31';let updChk=false;
+const APP_VER='3.32';let updChk=false;
 function cmpV(a,b){const pa=String(a).split('.').map(Number),pb=String(b).split('.').map(Number);
   for(let i=0;i<Math.max(pa.length,pb.length);i++){const x=pa[i]||0,y=pb[i]||0;if(x!==y)return x-y;}return 0;}
 async function checkUpdate(){
@@ -4052,6 +4085,7 @@ function toast(msg,kind){
   const el=document.createElement('div');
   el.className='toast-item'+(kind==='err'?' err':'');
   el.innerHTML=(kind==='err'?icon('alert'):'')+esc(msg);
+  if(kind==='err'){try{if(window.noteErr)window.noteErr('操作',msg);}catch(_e){}}
   $('#toast').appendChild(el);
   setTimeout(()=>{el.style.transition='opacity .3s';el.style.opacity='0';setTimeout(()=>el.remove(),320);},2600);
 }
@@ -6096,7 +6130,7 @@ var GD_SECTION=
 +'      <p style="margin:0 0 8px"><b>■ 同期のしくみ</b>：送信＝30秒ごとに未送信を20件ずつ。受信＝5分ごと＋画面に戻った直後に全件取得。エラー（レート制限等）時は自動で待機し、失敗分は「送信失敗」行に残って自動再試行されます。</p>'
 +'      <table style="border-collapse:collapse;width:100%;font-size:12px;margin-top:4px">'
 +'        <tr style="background:#DCEBFB"><th style="border:1px solid #dce9f5;padding:4px 6px;text-align:left">版</th><th style="border:1px solid #dce9f5;padding:4px 6px;text-align:left">内容</th></tr>'
-+'<tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.3</td><td style="border:1px solid #dce9f5;padding:4px 6px">一般公開（GitHub Pages・Entra権限修正）</td></tr><tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.4</td><td style="border:1px solid #dce9f5;padding:4px 6px">自動同期（30秒送信／5分受信）</td></tr><tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.5</td><td style="border:1px solid #dce9f5;padding:4px 6px">リスト名「札中　部品マスター」（全角スペース）対応</td></tr><tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.6</td><td style="border:1px solid #dce9f5;padding:4px 6px">同期ボタンに進捗表示</td></tr><tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.8</td><td style="border:1px solid #dce9f5;padding:4px 6px">エラー表示（赤帯errTrap）</td></tr><tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.9</td><td style="border:1px solid #dce9f5;padding:4px 6px">レート制限(429)対策・20件バッチ送信</td></tr><tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.11</td><td style="border:1px solid #dce9f5;padding:4px 6px">同期進捗「送信中 X/Y件」表示</td></tr><tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.13</td><td style="border:1px solid #dce9f5;padding:4px 6px">日時比較を分精度に変更（再送ループ解消）</td></tr><tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.14〜3.17</td><td style="border:1px solid #dce9f5;padding:4px 6px">列名突合強化（colMaps再取得・FIELDMAP検証・足りない列の自動追加・normKey照合）</td></tr><tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.18</td><td style="border:1px solid #dce9f5;padding:4px 6px">「部品コード」列を正とし両列に書込</td></tr><tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.22〜3.24</td><td style="border:1px solid #dce9f5;padding:4px 6px">読み取り専用列(Title)別名・システム列除外・5xx再試行・255字制限</td></tr><tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.25</td><td style="border:1px solid #dce9f5;padding:4px 6px">同期パイプライン完成（原因究明ツールculprit二分探査）</td></tr><tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.26</td><td style="border:1px solid #dce9f5;padding:4px 6px">0円在庫に原価欄追加（リストにもcost列自動追加）</td></tr><tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.27</td><td style="border:1px solid #dce9f5;padding:4px 6px">原価×掛け率の双方向計算・サイドバーに最終同期時刻</td></tr><tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.28</td><td style="border:1px solid #dce9f5;padding:4px 6px">アプリ起動ロック（端末単位パスワード）</td></tr><tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.29</td><td style="border:1px solid #dce9f5;padding:4px 6px">設定に管理者用「保守情報」を追加</td></tr><tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.30</td><td style="border:1px solid #dce9f5;padding:4px 6px">設計図・改訂履歴を全員向けにも公開（本節・使い方画面）</td></tr>'
++'<tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.3</td><td style="border:1px solid #dce9f5;padding:4px 6px">一般公開（GitHub Pages・Entra権限修正）</td></tr><tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.4</td><td style="border:1px solid #dce9f5;padding:4px 6px">自動同期（30秒送信／5分受信）</td></tr><tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.5</td><td style="border:1px solid #dce9f5;padding:4px 6px">リスト名「札中　部品マスター」（全角スペース）対応</td></tr><tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.6</td><td style="border:1px solid #dce9f5;padding:4px 6px">同期ボタンに進捗表示</td></tr><tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.8</td><td style="border:1px solid #dce9f5;padding:4px 6px">エラー表示（赤帯errTrap）</td></tr><tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.9</td><td style="border:1px solid #dce9f5;padding:4px 6px">レート制限(429)対策・20件バッチ送信</td></tr><tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.11</td><td style="border:1px solid #dce9f5;padding:4px 6px">同期進捗「送信中 X/Y件」表示</td></tr><tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.13</td><td style="border:1px solid #dce9f5;padding:4px 6px">日時比較を分精度に変更（再送ループ解消）</td></tr><tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.14〜3.17</td><td style="border:1px solid #dce9f5;padding:4px 6px">列名突合強化（colMaps再取得・FIELDMAP検証・足りない列の自動追加・normKey照合）</td></tr><tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.18</td><td style="border:1px solid #dce9f5;padding:4px 6px">「部品コード」列を正とし両列に書込</td></tr><tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.22〜3.24</td><td style="border:1px solid #dce9f5;padding:4px 6px">読み取り専用列(Title)別名・システム列除外・5xx再試行・255字制限</td></tr><tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.25</td><td style="border:1px solid #dce9f5;padding:4px 6px">同期パイプライン完成（原因究明ツールculprit二分探査）</td></tr><tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.26</td><td style="border:1px solid #dce9f5;padding:4px 6px">0円在庫に原価欄追加（リストにもcost列自動追加）</td></tr><tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.27</td><td style="border:1px solid #dce9f5;padding:4px 6px">原価×掛け率の双方向計算・サイドバーに最終同期時刻</td></tr><tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.28</td><td style="border:1px solid #dce9f5;padding:4px 6px">アプリ起動ロック（端末単位パスワード）</td></tr><tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.29</td><td style="border:1px solid #dce9f5;padding:4px 6px">設定に管理者用「保守情報」を追加</td></tr><tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.30</td><td style="border:1px solid #dce9f5;padding:4px 6px">設計図・改訂履歴を全員向けにも公開（本節・使い方画面）</td></tr><tr><td style="border:1px solid #dce9f5;padding:4px 6px;white-space:nowrap">3.32</td><td style="border:1px solid #dce9f5;padding:4px 6px">エラー表示が確認するまで消えないように改善（発生箇所つき）</td></tr>'
 +'      </table>'
 +'      <p style="font-size:12px;color:#555;margin:8px 0 0">※ アプリの改版・設定変更は管理者が行います。従業員のみなさんは読むだけでOKです。</p>'
 +'    </div>'
